@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Quieres ir al cine conmigo? 🍿❤️</title>
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Una invitación romántica interactiva y divertida para ir al cine.">
+  <meta name="theme-color" content="#fff0f3">
+  <!-- Google Fonts para tipografía premium y amigable -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Estilos principales -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas de fondo para corazones y brillos flotantes a 60 FPS -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Pantalla de carga (Loading Box) -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-box">
+      <div class="heart-spinner"></div>
+      <h3 class="loading-title">Procesando respuesta...</h3>
+      <p class="loading-sub">Conectando con el Servidor del Amor ❤️</p>
+    </div>
+  </div>
+
+
+
+  <!-- Contenedor Principal de la Tarjeta -->
+  <main class="app-container">
+    
+    <!-- PANTALLA 1: LA PREGUNTA PRINCIPAL -->
+    <div id="card-proposal" class="card active">
+      <div class="card-icon-header">🎬❤️</div>
+      <h1 class="proposal-title">¿Quieres ir al cine conmigo? 🍿❤️</h1>
+      <p class="proposal-subtitle">Tengo una sorpresa para ti ✨</p>
+      
+      <div class="buttons-wrapper" id="buttons-container">
+        <button id="btn-yes" class="btn btn-yes">Sí ❤️</button>
+        <button id="btn-no" class="btn btn-no">No 😅</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 2: EL GIRO CÓMICO (SUSCRIPCIÓN MENSUAL FALSA) -->
+    <div id="card-payment" class="card hidden card-subscription-mode">
+      
+      <!-- Panel Izquierdo: Beneficios y Precio -->
+      <div class="sub-left-panel">
+        <div>
+          <div class="sub-badge-premium sub-animate-item" style="animation-delay: 0.1s;">👑 PREMIUM</div>
+          <h2 class="sub-main-title sub-animate-item" style="animation-delay: 0.18s;">Cita Códice Pro</h2>
+          <p class="sub-main-subtitle sub-animate-item" style="animation-delay: 0.26s;">Desbloquea el amor ilimitado y funciones románticas avanzadas.</p>
+          
+          <div class="sub-features-list">
+            <div class="sub-feature-item sub-animate-item" style="animation-delay: 0.34s;">
+              <span class="sub-feature-icon">🍿</span>
+              <div class="sub-feature-text">
+                <strong>Entrada de Cine Pro</strong>
+                <span>Acceso garantizado a la fila de atrás.</span>
+              </div>
+            </div>
+            <div class="sub-feature-item sub-animate-item" style="animation-delay: 0.42s;">
+              <span class="sub-feature-icon">✨</span>
+              <div class="sub-feature-text">
+                <strong>Abrazos a 60 FPS</strong>
+                <span>Tasa de refresco táctil ultra suave.</span>
+              </div>
+            </div>
+            <div class="sub-feature-item sub-animate-item" style="animation-delay: 0.50s;">
+              <span class="sub-feature-icon">🔒</span>
+              <div class="sub-feature-text">
+                <strong>Cero Dramas</strong>
+                <span>Garantía de nivel militar contra enfados.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="sub-price-container sub-animate-item" style="animation-delay: 0.58s;">
+          <div class="sub-price-number">$99.00 <span class="sub-price-period">/ mes</span></div>
+          <div class="sub-price-subtext">
+            <strong>Promoción especial:</strong><br>
+            Tu boleto: <strong>GRATIS</strong>.<br>
+            Mi boleto: <strong>Lo pagas tú. ❤️</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Panel Derecho: Formulario de Pago -->
+      <div class="sub-right-panel">
+        <div class="sub-right-header sub-animate-item" style="animation-delay: 0.15s;">
+          <span class="sub-form-title">Datos de pago</span>
+        </div>
+        
+        <form id="fake-payment-form" onsubmit="return false;" novalidate>
+          <div class="form-row sub-animate-item" style="animation-delay: 0.25s;">
+            <div class="form-group col">
+              <label for="card-first-name">Nombre</label>
+              <div class="input-icon-wrapper">
+                <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <input type="text" id="card-first-name" placeholder="Ej. Amor" required autocomplete="off">
+              </div>
+            </div>
+            <div class="form-group col">
+              <label for="card-last-name">Apellido</label>
+              <div class="input-icon-wrapper">
+                <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <input type="text" id="card-last-name" placeholder="Ej. Mío" required autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group sub-animate-item" style="animation-delay: 0.35s;">
+            <label for="card-email">Correo electrónico</label>
+            <div class="input-icon-wrapper">
+              <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <input type="email" id="card-email" placeholder="amor@siempre.com" required autocomplete="off">
+            </div>
+          </div>
+          
+          <div class="form-group sub-animate-item" style="animation-delay: 0.45s;">
+            <label for="card-number">Número de tarjeta</label>
+            <div class="input-icon-wrapper no-left-icon">
+              <input type="text" id="card-number" placeholder="4000 1234 5678 9010" maxlength="19" required autocomplete="off">
+              <span class="card-brand-icon"></span>
+            </div>
+          </div>
+          
+          <div class="form-row sub-animate-item" style="animation-delay: 0.55s;">
+            <div class="form-group col flex-1">
+              <label for="card-expiry">Expiración</label>
+              <div class="input-icon-wrapper">
+                <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5" required autocomplete="off">
+              </div>
+            </div>
+            <div class="form-group col flex-1">
+              <label for="card-cvv">CVV</label>
+              <div class="input-icon-wrapper">
+                <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <input type="password" id="card-cvv" placeholder="123" maxlength="4" required autocomplete="off">
+              </div>
+            </div>
+            <div class="form-group col flex-1-5">
+              <label for="card-promo">Cód. Promo</label>
+              <div class="input-icon-wrapper">
+                <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                <input type="text" id="card-promo" placeholder="Ej. AMOR" value="AMOReterno2026" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-checkbox-group sub-animate-item" style="animation-delay: 0.65s;">
+            <input type="checkbox" id="card-agree" checked required>
+            <label for="card-agree">Acepto que mi amor por ti es renovable automáticamente y no reembolsable. ❤️</label>
+          </div>
+          
+          <button type="submit" id="btn-pay" class="btn btn-pay sub-animate-item" style="animation-delay: 0.75s;">Suscribirse Ahora</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- PANTALLA 3: PANTALLA FINAL (REVELACIÓN DE BROMA) -->
+    <div id="card-success" class="card hidden">
+      <div class="success-hearts-anim">🍿🍿🍿</div>
+      <h2 class="success-title">¡Era broma! 😂❤️</h2>
+      <p class="success-subtitle">Lo único que necesitabas era decir que sí.</p>
+      
+      <div class="cinema-details">
+        <span class="cinema-badge">Confirmado 🎬</span>
+        <h3 class="cinema-date">Nos vemos en el cine 🍿</h3>
+        <p class="cinema-sub">Prepara las palomitas, yo llevo los abrazos ✨</p>
+      </div>
+
+      <!-- Pequeño botón de reinicio para que puedan grabarlo una y otra vez -->
+      <button id="btn-restart" class="btn-restart">Volver a empezar 🔄</button>
+    </div>
+
+  </main>
+
+  <!-- Scripts principales -->
+  <script src="app.js"></script>
+</body>
+</html>
